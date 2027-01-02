@@ -14,8 +14,8 @@ export %sREPO_OWNER=%s
 export %sREPO_NAME=%s`,
 		params.Prefix,
 		params.Prefix,
-		params.Prefix, params.Owner,
-		params.Prefix, params.Repo)
+		params.Prefix, shellQuote(params.Owner),
+		params.Prefix, shellQuote(params.Repo))
 }
 
 func PREnv(prefix, dir string, isPR bool, owner, repo string, pr *github.PullRequest) string {
@@ -32,12 +32,12 @@ export %sREPO_NAME=%s`,
 		prefix, isPR,
 		prefix,
 		prefix, pr.GetNumber(),
-		prefix, pr.GetBase().GetRef(),
-		prefix, pr.GetHead().GetRef(),
-		prefix, pr.GetUser().GetLogin(),
+		prefix, shellQuote(pr.GetBase().GetRef()),
+		prefix, shellQuote(pr.GetHead().GetRef()),
+		prefix, shellQuote(pr.GetUser().GetLogin()),
 		prefix, pr.GetMerged(),
-		prefix, dir,
-		prefix, owner,
-		prefix, repo,
+		prefix, shellQuote(dir),
+		prefix, shellQuote(owner),
+		prefix, shellQuote(repo),
 	)
 }
