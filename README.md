@@ -46,6 +46,9 @@ You can export them by `eval`.
 eval "$(ci-info run --owner suzuki-shunsuke --repo github-comment --pr 132)"
 ```
 
+Values including special characters such as spaces and `$` are quoted for the shell, like `export CI_INFO_HEAD_REF='feat/$(uname)'`.
+If you read the output without `eval`, you need to unquote them.
+
 Some files are created.
 
 ```sh
